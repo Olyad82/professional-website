@@ -1,0 +1,7 @@
+# Prevent execution of any scripts inside the uploads directory.
+php_flag engine off
+AddType application/octet-stream .php .php3 .php4 .php5 .phtml .pl .py .cgi .asp .aspx
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|asp|aspx)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

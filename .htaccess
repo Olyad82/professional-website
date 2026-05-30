@@ -1,0 +1,21 @@
+# Disable directory listing
+Options -Indexes
+
+# Default document
+DirectoryIndex index.php index.html
+
+# Block access to sensitive files
+<FilesMatch "(^\.|composer\.(json|lock)|schema\.sql|\.md$)">
+    Require all denied
+</FilesMatch>
+
+# Protect the config and includes directories from direct web access
+RedirectMatch 403 ^/?config/.*$
+RedirectMatch 403 ^/?includes/.*$
+
+# Basic security headers (also set in PHP as a fallback)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

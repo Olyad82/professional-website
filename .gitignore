@@ -1,0 +1,10 @@
+# Uploaded files (keep folders, ignore contents)
+uploads/notes/*
+uploads/payments/*
+!uploads/notes/.gitkeep
+!uploads/payments/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
